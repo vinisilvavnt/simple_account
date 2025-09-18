@@ -11,6 +11,9 @@ class House(
     }
 
     var salePrice = 0
+        set(newSalePrice) {
+            if (newSalePrice > 0) field = newSalePrice
+        }
     var gutter = false
 
     init {
@@ -35,8 +38,6 @@ class House(
                 (if (gutter) "has gutter" else "doesn't have gutter") +
                 ")"
     }
-
-
 }
 
 fun main() {
@@ -48,11 +49,15 @@ fun main() {
 //
 //    println(myHouse)
 
-    val myHouse2 = House(forSale = true)
-    println(myHouse2)
+//    val myHouse2 = House(forSale = true)
+//    println(myHouse2)
 //    myHouse2.updateSalePrice(800000)
 //    println(myHouse2)
 
-    val myHouse3 = House(hasGutter = true)
-    println(myHouse3)
+//    val myHouse3 = House(hasGutter = true)
+//    println(myHouse3)
+
+    val myHouse4 = House()
+    myHouse4.color = "red"
+
 }
