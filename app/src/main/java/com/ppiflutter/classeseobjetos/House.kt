@@ -6,7 +6,7 @@ class House {
     var isForSale = false
 
     fun updateColor(newColor: String) {
-        if (color != newColor) color = newColor
+        if (newColor.lowercase() != color.lowercase()) color = newColor
         else println("color is already $color. New color $newColor not applied")
     }
 
@@ -19,5 +19,10 @@ class House {
 
 fun main() {
     val myHouse = House()
+    println(myHouse)
+
+    myHouse.updateColor(newColor = "white")
+    myHouse.updateColor(newColor = "red")
+
     println(myHouse)
 }
