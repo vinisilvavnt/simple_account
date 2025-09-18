@@ -9,6 +9,12 @@ class House {
         if (color != newColor) color = newColor
         else println("color is already $color. New color $newColor not applied")
     }
+
+    override fun toString(): String {
+        return "House(numberOfWindows=$numberOfWindows, color='$color', isForSale=$isForSale)"
+    }
+
+
 }
 
 fun main() {
