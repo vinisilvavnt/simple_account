@@ -3,12 +3,18 @@ package com.ppiflutter.classeseobjetos
 class House(
     val numberOfWindows: Int = 2,
     var color: String = "White",
-    var isForSale: Boolean = false,
+    var forSale: Boolean = false,
 ) {
+    constructor(hasGutter: Boolean) : this() {
+        println("secondary constructor: hasGutter=$hasGutter")
+        gutter = hasGutter
+    }
+
     var salePrice = 0
+    var gutter = false
 
     init {
-        if (isForSale) salePrice = 1000000
+        if (forSale) salePrice = 1000000
     }
 
     fun updateColor(newColor: String) {
@@ -24,8 +30,9 @@ class House(
         return "House(" +
                 "numberOfWindows=$numberOfWindows, " +
                 "color='$color', " +
-                "isForSale=$isForSale, " +
-                "salePrice=$salePrice" +
+                "isForSale=$forSale, " +
+                "salePrice=$salePrice, " +
+                (if (gutter) "has gutter" else "doesn't have gutter") +
                 ")"
     }
 
@@ -41,8 +48,11 @@ fun main() {
 //
 //    println(myHouse)
 
-    val myHouse2 = House(isForSale = true)
+    val myHouse2 = House(forSale = true)
     println(myHouse2)
-    myHouse2.updateSalePrice(800000)
-    println(myHouse2)
+//    myHouse2.updateSalePrice(800000)
+//    println(myHouse2)
+
+    val myHouse3 = House(hasGutter = true)
+    println(myHouse3)
 }
